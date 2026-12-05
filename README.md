@@ -78,7 +78,7 @@ Packages used: PyTorch, torchvision, NumPy, pandas, SciPy, scikit-learn, scikit-
 | LIME | `lime` |
 | MambaLRP | `mamba_lrp` |
 | Ablation without convolutional stem | `mamba_only` |
-| Full model | `cnn_mamba` |
+| Hybrid CNN and Mamba network (main model) | `cnn_mamba` |
 
 ## Licence
 
