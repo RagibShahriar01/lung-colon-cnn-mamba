@@ -15,6 +15,7 @@ The model is a small convolutional stem followed by bidirectional Mamba layers. 
 | `seed123_run.ipynb` | Same code with seed 123. Used for the three-seed result. |
 | `ablation_mamba_only.ipynb` | Ablation. The convolutional stem is replaced by a direct patch embedding. Same split and seed as the main run. The last cell compares it with the earlier seed 42 run (97.65%). The paper compares it with the main run (98.06%). |
 | `cnn_mamba_ARI_run.ipynb` | A second run with seed 42 (97.65%). It shows how much results change between runs with the same seed. |
+| `resnet50_and_third_seed42_run.ipynb` | Trains the ResNet50 reference (98.61%) and trains the main model a third time with seed 42 (98.82%). Its external results belong to this third run. The paper reports those of the main run from `external_test.ipynb`. |
 | `external_test.ipynb` | Loads the main run's weights and tests them on LungHist700 and Chaoyang with no extra training. Also tests the ResNet50 reference on the same data. |
 | `lunghist700_finetune_cv.ipynb` | Fine-tunes the model on LungHist700 and runs the patient-level cross validation. |
 | `gradcam_notebooks/` | Notebooks that add Grad-CAM at the last Mamba layer to the explanation tests on LC25000 (three seeds), the external data and LungHist700, and a notebook that saves the maps and curves behind Figs. 6 to 8. They also compute the two stem maps of Table A.7. See `gradcam_notebooks/HOW_TO_RUN.md`. |
@@ -45,10 +46,10 @@ We ran all notebooks on Kaggle with a GPU. The notebooks look for their input fi
 1. Create a new Kaggle notebook and upload the `.ipynb` file you want to run.
 2. Add LC25000 as input. For the external notebooks, also add LungHist700 and Chaoyang.
 3. Add `lc25000_image_groups.csv` as input.
-4. For `external_test.ipynb`, also add the main run's weights (`weights_cnn_mamba_refgroup.pt`) and the ResNet50 weights (`weights_resnet50_lc25000_seed42.pt`). This notebook stops with an error if the weights are missing, and it checks that the loaded model gives 98.06% on the LC25000 test set. To train the ResNet50 again, set `REQUIRE_SAVED_RESNET = False` in the first cell.
+4. For `external_test.ipynb`, also add the main run's weights (`weights_cnn_mamba_refgroup.pt`) and the ResNet50 weights (`weights_resnet50_lc25000_seed42.pt`, made by `resnet50_and_third_seed42_run.ipynb`). This notebook stops with an error if the weights are missing, and it checks that the loaded model gives 98.06% on the LC25000 test set.
 5. Turn on the GPU and run all cells.
 
-Each notebook has a `QUICK_TEST` switch at the top. Set it to `True` to check that everything works in a few minutes on a small subset. Set it to `False` for the full run. A full LC25000 run took about 4 hours, and the LungHist700 notebook took about 5 to 7 hours on a T4.
+Each notebook has a `QUICK_TEST` switch at the top. Set it to `True` to check that everything works in a few minutes on a small subset. Set it to `False` for the full run. A full LC25000 run took about 4 hours on a T4, and so did the LungHist700 notebook.
 
 The results are saved to `/kaggle/working`.
 
