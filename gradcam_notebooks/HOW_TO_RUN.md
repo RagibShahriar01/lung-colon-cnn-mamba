@@ -11,11 +11,13 @@ These notebooks add Grad-CAM at the last Mamba layer to the explanation tests. T
 | `gradcam_lunghist700.ipynb` | Table A.6 |
 | `figures_seed42.ipynb` | Saves the maps and curves behind Figs. 6 to 8 |
 
+The first five notebooks also give the values of the two stem maps in Table A.7.
+
 Each notebook computes three map types:
 
 - `grad_cam_last`: Grad-CAM at the last Mamba layer. This is the Grad-CAM reported in the paper.
-- `grad_cam_stem`: Grad-CAM at the convolutional stem. Not reported in the paper.
-- `grad_cam`: the earlier token-level baseline (gradient times feature without channel averaging). It is run again only to check that the run reproduces the earlier numbers exactly. Not reported in the paper.
+- `grad_cam_stem`: Grad-CAM at the convolutional stem. Reported in Table A.7.
+- `grad_cam`: HiResCAM at the convolutional stem (gradient times feature without channel averaging). The original runs also computed it, so it checks that this run reproduces the earlier numbers. Reported in Table A.7.
 
 ## Step 1. Make one Kaggle dataset with the weight files
 
@@ -41,12 +43,14 @@ The three seed files have the same name. The notebook finds the right one by che
 
 ## Step 3. Statistics
 
-Put the per-image metric files from the outputs into `results/` as described in the main README, then run the three scripts in the repository root:
+Put the per-image metric files from the outputs into `results/` as described in the main README, then run the five scripts in the repository root:
 
 ```
 python tile_level_tests.py
 python external_tests.py
 python patient_level_tests_lunghist700.py
+python stem_map_tests.py
+python random_order_tests.py
 ```
 
 The per-image files used for the paper are already in `results/`, so the scripts can be run without repeating the Kaggle runs.
