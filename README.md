@@ -45,7 +45,7 @@ We ran all notebooks on Kaggle with a GPU. The notebooks look for their input fi
 1. Create a new Kaggle notebook and upload the `.ipynb` file you want to run.
 2. Add LC25000 as input. For the external notebooks, also add LungHist700 and Chaoyang.
 3. Add `lc25000_image_groups.csv` as input.
-4. For `external_test.ipynb`, also add the main run's weights (`weights_cnn_mamba_refgroup.pt`) and the ResNet50 weights (`weights_resnet50_lc25000_seed42.pt`). This notebook stops with an error if the weights are missing, and it checks that the loaded model gives 98.06% on the LC25000 test set.
+4. For `external_test.ipynb`, also add the main run's weights (`weights_cnn_mamba_refgroup.pt`) and the ResNet50 weights (`weights_resnet50_lc25000_seed42.pt`). This notebook stops with an error if the weights are missing, and it checks that the loaded model gives 98.06% on the LC25000 test set. To train the ResNet50 again, set `REQUIRE_SAVED_RESNET = False` in the first cell.
 5. Turn on the GPU and run all cells.
 
 Each notebook has a `QUICK_TEST` switch at the top. Set it to `True` to check that everything works in a few minutes on a small subset. Set it to `False` for the full run. A full LC25000 run took about 4 hours, and the LungHist700 notebook took about 5 to 7 hours on a T4.

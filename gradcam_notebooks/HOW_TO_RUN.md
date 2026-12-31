@@ -28,7 +28,7 @@ The weight files come from the original runs in this repository. Upload them int
 | `seed42` | `weights_cnn_mamba_refgroup.pt` | `main_run_seed42.ipynb` |
 | `seed123` | `weights_cnn_mamba_refgroup.pt` | `seed123_run.ipynb` |
 | `seed7` | `weights_cnn_mamba_refgroup.pt` | `seed7_run.ipynb` |
-| `resnet` | `weights_resnet50_lc25000_seed42.pt` | the ResNet50 reference trained on the same split |
+| `resnet` | `weights_resnet50_lc25000_seed42.pt` | the ResNet50 reference trained on the same split. To train it again, set `REQUIRE_SAVED_RESNET = False` in `external_test.ipynb` |
 | `lunghist` | `weights_cnn_mamba_lcpre_fold0.pt` to `fold4.pt` | `lunghist700_finetune_cv.ipynb` |
 
 The three seed files have the same name. The notebook finds the right one by checking its test accuracy.
