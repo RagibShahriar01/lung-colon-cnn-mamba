@@ -1,6 +1,6 @@
 # Hybrid CNN and Mamba classifier for lung and colon histopathology
 
-Code for the paper "A hybrid CNN and Mamba classifier for lung and colon histopathology with explanations evaluated on a parent-tile-disjoint split".
+Code for the paper "Class-conditional state-space explanations for a hybrid CNN–Mamba classifier in lung and colon cancer histopathology: parent-tile-disjoint and external evaluation".
 
 Authors: Hasibur Rahman, Ragib Shahriar, Md. Tazim Ahamed, Jahidur Rahman Apu, Tanvir Ahmed, Rifath Mahmud, Syeda Anika Tasnim (American International University-Bangladesh).
 
